@@ -403,7 +403,7 @@ The same data is a plain REST API, for when you would rather not go through an a
 
 ```bash
 curl -G "https://appmanai.com/api/v1/keywords/metrics" \
-  -H "Authorization: Bearer $APPMANAI_KEY" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
   --data-urlencode "store=ios" \
   --data-urlencode "country=US" \
   --data-urlencode "keyword=habit tracker"

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# The shape of every AppmanAi request type. Needs APPMANAI_KEY in the environment.
+# The shape of every AppmanAi request type. Put your key in API_KEY below.
 set -euo pipefail
 
-: "${APPMANAI_KEY:?export APPMANAI_KEY=appmanai_live_xxx first}"
+API_KEY="YOUR_API_KEY"
 API=https://appmanai.com/api/v1
-AUTH=(-H "Authorization: Bearer $APPMANAI_KEY")
+AUTH=(-H "Authorization: Bearer $API_KEY")
 
 # Reference data is free — a good way to check a key works without spending.
 echo '— supported countries (0 credits)'

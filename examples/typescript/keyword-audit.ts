@@ -1,16 +1,14 @@
 /**
  * Resolve an app by name, pull the keywords it should target, and size them.
  *
- *   export APPMANAI_KEY=appmanai_live_xxx
  *   npx tsx examples/typescript/keyword-audit.ts "habit tracker" ios US
  *
  * Costs about 17 credits: 2 to search, 6 for the suggestions, 9 for the batch.
- * No dependencies — Node 22+ has fetch built in.
+ * No dependencies — Node 22+ has fetch built in. Put your key in API_KEY below.
  */
 
 const API = 'https://appmanai.com/api/v1'
-const KEY = process.env.APPMANAI_KEY
-if (!KEY) throw new Error('export APPMANAI_KEY=appmanai_live_xxx first')
+const API_KEY = 'YOUR_API_KEY'
 
 type Params = Record<string, string | string[]>
 
@@ -22,7 +20,7 @@ async function get<T = any>(path: string, params: Params): Promise<T> {
   }
 
   const res = await fetch(`${API}/${path}?${query}`, {
-    headers: { Authorization: `Bearer ${KEY}` },
+    headers: { Authorization: `Bearer ${API_KEY}` },
   })
   if (!res.ok) {
     const { error } = await res.json().catch(() => ({ error: { message: res.statusText } }))

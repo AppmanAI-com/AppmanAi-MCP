@@ -1,30 +1,26 @@
 #!/usr/bin/env python3
 """Resolve an app by name, pull the keywords it should target, and size them.
 
-    export APPMANAI_KEY=appmanai_live_xxx
     python examples/python/keyword_audit.py "habit tracker" ios US
 
 Costs about 17 credits: 2 to search, 6 for the suggestions, 9 for the batch.
-Standard library only.
+Standard library only. Put your key in API_KEY below.
 """
 
 import json
-import os
 import sys
 import urllib.parse
 import urllib.request
 
 API = "https://appmanai.com/api/v1"
-KEY = os.environ.get("APPMANAI_KEY")
-if not KEY:
-    sys.exit("export APPMANAI_KEY=appmanai_live_xxx first")
+API_KEY = "YOUR_API_KEY"
 
 
 def get(path: str, **params) -> dict:
     """GET a v1 endpoint. List values repeat the parameter, as the API expects."""
     query = urllib.parse.urlencode(params, doseq=True)
     request = urllib.request.Request(
-        f"{API}/{path}?{query}", headers={"Authorization": f"Bearer {KEY}"}
+        f"{API}/{path}?{query}", headers={"Authorization": f"Bearer {API_KEY}"}
     )
     with urllib.request.urlopen(request) as response:
         body = json.load(response)
