@@ -5,7 +5,7 @@
 # AppmanAI MCP
 
 Keyword demand, rank history, top charts, competitors, reviews, ratings, installs and revenue —
-across **100+ countries**, answered inside your chat instead of a dashboard.
+across **200+ countries**, answered inside your chat instead of a dashboard.
 
 [![Website](https://img.shields.io/badge/website-appmanai.com-111827?style=flat-square)](https://appmanai.com)
 [![Docs](https://img.shields.io/badge/docs-API_reference-111827?style=flat-square)](https://appmanai.com/docs/)
@@ -30,7 +30,7 @@ of some stores, some countries, some year ago:
 - Keyword advice with no idea what people actually search for
 - "Competitors" it inferred from a name rather than the store's own graph
 - Rank claims it cannot check, stated with the same confidence as facts
-- Nothing at all for the 90+ countries outside the US
+- Nothing at all for most countries outside the US
 
 ## With AppmanAI
 

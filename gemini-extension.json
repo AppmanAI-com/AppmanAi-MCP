@@ -1,7 +1,7 @@
 {
   "name": "appmanai",
   "version": "1.0.1",
-  "description": "App Store & Google Play data, 100+ countries: keywords, ranks, charts, reviews, installs, revenue.",
+  "description": "App Store & Google Play data, 200+ countries: keywords, ranks, charts, reviews, installs, revenue.",
   "mcpServers": {
     "appmanai": { "httpUrl": "https://appmanai.com/api/mcp" }
   }

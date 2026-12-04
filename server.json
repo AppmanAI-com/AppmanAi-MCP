@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.appmanai/appmanai-mcp",
   "title": "AppmanAI",
-  "description": "App Store & Google Play data, 100+ countries: keywords, ranks, charts, reviews, installs, revenue.",
-  "version": "1.0.1",
+  "description": "App Store & Google Play data, 200+ countries: keywords, ranks, charts, reviews, installs, revenue.",
+  "version": "1.0.2",
   "websiteUrl": "https://appmanai.com",
   "repository": {
     "url": "https://github.com/AppmanAI-com/AppmanAi-MCP",
