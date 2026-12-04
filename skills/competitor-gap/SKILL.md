@@ -1,6 +1,6 @@
 ---
 name: competitor-gap
-description: Find the keywords competitors rank for that a given app does not, ranked by how reachable each one is. Use when asked for a keyword gap analysis, what rivals rank for, or where an app is losing search traffic to competitors. Requires the AppmanAi MCP connector.
+description: Find the keywords competitors rank for that a given app does not, ranked by how reachable each one is. Use when asked for a keyword gap analysis, what rivals rank for, or where an app is losing search traffic to competitors. Requires the AppmanAI MCP connector.
 ---
 
 # Competitor keyword gap

@@ -15,13 +15,14 @@ const START = '<!-- tools:start -->'
 const END = '<!-- tools:end -->'
 
 const GROUPS = [
-  ['Apps', ['app_search', 'app_similar', 'app_metrics_metadata', 'app_metrics_metadata_batch', 'app_metrics_ratings_worldwide', 'app_metrics_ratings_history', 'app_reviews']],
+  ['Apps', ['app_search', 'app_similar', 'app_metrics_metadata', 'app_metrics_metadata_batch', 'app_metrics_ratings_worldwide', 'app_metrics_ratings_history', 'app_reviews', 'app_metrics_installs_history', 'app_metrics_revenue_worldwide']],
   ['Keywords by app', ['keyword_app_metrics_rankings', 'keyword_app_metrics_rankings_batch', 'keyword_app_metrics_rankings_history', 'keyword_app_metrics_rankings_worldwide', 'keyword_app_suggestions', 'keyword_app_competitors', 'keyword_app_overlap']],
   ['Keywords', ['keyword_metrics', 'keyword_metrics_sap', 'keyword_metrics_sap_batch', 'keyword_metrics_volatility', 'keyword_metrics_volatility_worldwide', 'keyword_top_apps', 'keyword_suggestions', 'keyword_suggestions_worldwide']],
   ['Charts and categories', ['category_top_apps', 'app_category_rankings', 'app_category_rankings_single', 'app_category_rankings_history', 'app_category_start_rankings']],
   ['Generation', ['generate_keywords', 'generate_app_metadata']],
   ['Reference (free)', ['list_countries', 'list_categories', 'list_features']],
   ['Account (free)', ['user_balance', 'user_api_usage', 'list_tools']],
+  ['Your tracked apps', ['user_apps', 'user_apps_overview', 'user_app_details', 'user_app_reviews', 'user_app_alerts', 'user_app_track', 'user_app_alert_rule']],
 ]
 
 const res = await fetch(SOURCE)
@@ -40,7 +41,7 @@ for (const [label, names] of GROUPS) {
   const costs = group.map((t) => t.credits)
   const range = costs.every((c) => c === 0)
     ? 'free'
-    : `${Math.min(...costs)}–${Math.max(...costs)} credits`
+    : `${Math.min(...costs) || 'free'}–${Math.max(...costs)} credits`
 
   lines.push(
     '<details>',
@@ -50,7 +51,8 @@ for (const [label, names] of GROUPS) {
     '| --- | ---: | --- |',
   )
   for (const tool of group) {
-    lines.push(`| \`${tool.name}\` | ${tool.credits || 'free'} | ${tool.description.replace(/\|/g, '\\|')} |`)
+    const cost = tool.credits ? (tool.per ? `${tool.credits} / ${tool.per}` : tool.credits) : 'free'
+    lines.push(`| \`${tool.name}\` | ${cost} | ${tool.description.replace(/\|/g, '\\|').replaceAll('AppmanAi', 'AppmanAI')} |`)
   }
   lines.push('', '</details>', '')
 }

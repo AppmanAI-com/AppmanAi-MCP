@@ -1,6 +1,6 @@
 ---
 name: aso-keyword-audit
-description: Build a prioritised ASO keyword shortlist for one app in one country — expand seeds, size demand with SAP, check where the app already ranks, and rank the candidates by opportunity. Use when asked to audit keywords, find keywords to target, or decide which terms are worth chasing. Requires the AppmanAi MCP connector.
+description: Build a prioritised ASO keyword shortlist for one app in one country — expand seeds, size demand with SAP, check where the app already ranks, and rank the candidates by opportunity. Use when asked to audit keywords, find keywords to target, or decide which terms are worth chasing. Requires the AppmanAI MCP connector.
 ---
 
 # ASO keyword audit

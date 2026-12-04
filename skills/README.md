@@ -1,10 +1,10 @@
 # Skills
 
-Multi-step ASO workflows for [Claude Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview), built on the AppmanAi MCP tools.
+Multi-step ASO workflows for [Claude Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview), built on the AppmanAI MCP tools.
 
 ## Install
 
-Connect the [AppmanAi connector](../README.md#install) first — a skill is only instructions, the data comes from the tools.
+Connect the [AppmanAI connector](../README.md#install) first — a skill is only instructions, the data comes from the tools.
 
 Then copy the folder you want:
 

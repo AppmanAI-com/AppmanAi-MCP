@@ -1,6 +1,6 @@
 ---
 name: rank-drop-triage
-description: Diagnose why an app's keyword ranking moved — separate a store algorithm shift from a change to the listing itself, using rank history and cross-country volatility. Use when a rank dropped or jumped, when asked what happened to a ranking, or whether an update caused a change. Requires the AppmanAi MCP connector.
+description: Diagnose why an app's keyword ranking moved — separate a store algorithm shift from a change to the listing itself, using rank history and cross-country volatility. Use when a rank dropped or jumped, when asked what happened to a ranking, or whether an update caused a change. Requires the AppmanAI MCP connector.
 ---
 
 # Rank drop triage

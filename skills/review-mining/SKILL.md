@@ -1,6 +1,6 @@
 ---
 name: review-mining
-description: Pull an app's reviews and turn them into grouped, sized themes — the recurring complaints and requests behind a rating, with the rating history that shows when they started. Use when asked what users complain about, why a rating fell, or for feature requests from reviews. Requires the AppmanAi MCP connector.
+description: Pull an app's reviews and turn them into grouped, sized themes — the recurring complaints and requests behind a rating, with the rating history that shows when they started. Use when asked what users complain about, why a rating fell, or for feature requests from reviews. Requires the AppmanAI MCP connector.
 ---
 
 # Review mining

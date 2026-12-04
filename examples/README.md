@@ -1,6 +1,6 @@
 # Examples
 
-Runnable calls against the AppmanAi HTTP API — the same data the MCP tools serve, for when you want it in a script instead of a chat.
+Runnable calls against the AppmanAI HTTP API — the same data the MCP tools serve, for when you want it in a script instead of a chat.
 
 Create a key in the [dashboard](https://appmanai.com/dashboard/api/keys) and replace `YOUR_API_KEY` in the example with it.
 

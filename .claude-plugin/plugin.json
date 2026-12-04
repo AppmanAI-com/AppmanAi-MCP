@@ -1,8 +1,8 @@
 {
   "name": "appmanai",
-  "displayName": "AppmanAi",
-  "version": "1.0.1",
-  "description": "App Store & Google Play data for ASO: keyword popularity and difficulty, rank history, top charts, competitor gaps, reviews and ratings across 100+ countries.",
+  "displayName": "AppmanAI",
+  "version": "1.0.2",
+  "description": "App Store & Google Play data for ASO: keyword popularity and difficulty, rank history, top charts, competitor gaps, reviews, ratings, installs and revenue across 100+ countries, plus the apps you track in AppmanAI.",
   "author": { "name": "JadeTech OÜ", "email": "appman@appmanai.com", "url": "https://appmanai.com" },
   "homepage": "https://appmanai.com",
   "icon": ".claude-plugin/icon.png",

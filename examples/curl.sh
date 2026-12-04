@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The shape of every AppmanAi request type. Put your key in API_KEY below.
+# The shape of every AppmanAI request type. Put your key in API_KEY below.
 set -euo pipefail
 
 API_KEY="YOUR_API_KEY"

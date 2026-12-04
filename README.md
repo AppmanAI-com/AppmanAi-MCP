@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src=".github/assets/cover.png" alt="AppmanAi — give your AI real App Store and Google Play data">
+<img src=".github/assets/cover.png" alt="AppmanAI — give your AI real App Store and Google Play data">
 
-# AppmanAi MCP
+# AppmanAI MCP
 
-Keyword demand, rank history, top charts, competitors, reviews and ratings —
+Keyword demand, rank history, top charts, competitors, reviews, ratings, installs and revenue —
 across **100+ countries**, answered inside your chat instead of a dashboard.
 
 [![Website](https://img.shields.io/badge/website-appmanai.com-111827?style=flat-square)](https://appmanai.com)
 [![Docs](https://img.shields.io/badge/docs-API_reference-111827?style=flat-square)](https://appmanai.com/docs/)
-[![Tools](https://img.shields.io/badge/tools-35_read--only-111827?style=flat-square)](#tools)
+[![Tools](https://img.shields.io/badge/tools-44-111827?style=flat-square)](#tools)
 [![License](https://img.shields.io/badge/license-MIT-111827?style=flat-square)](LICENSE)
 
 <br>
@@ -22,7 +22,7 @@ across **100+ countries**, answered inside your chat instead of a dashboard.
 
 ---
 
-## Without AppmanAi
+## Without AppmanAI
 
 Ask an assistant about your app's market and it answers from training data — a snapshot
 of some stores, some countries, some year ago:
@@ -32,7 +32,7 @@ of some stores, some countries, some year ago:
 - Rank claims it cannot check, stated with the same confidence as facts
 - Nothing at all for the 90+ countries outside the US
 
-## With AppmanAi
+## With AppmanAI
 
 Your agent calls the stores. Every number in the answer came back from a live query, and
 the agent tells you what each call cost.
@@ -61,7 +61,7 @@ Where in the world does "budget planner" have enough demand to justify a launch?
 
 ## Install
 
-AppmanAi is a **remote MCP server**. There is nothing to download and no API key to paste —
+AppmanAI is a **remote MCP server**. There is nothing to download and no API key to paste —
 you add one URL, sign in, and the tools appear:
 
 ```
@@ -69,7 +69,7 @@ https://appmanai.com/api/mcp
 ```
 
 Authentication is OAuth 2.1: your client opens a browser, you approve once, and it stores
-the token. **New accounts get 200 free credits, no card.**
+the token. **New accounts get 5,000 credits for their first 7 days, then 200 a month — no card.**
 
 <table>
 <tr><th align="left">Client</th><th align="left">How</th></tr>
@@ -77,10 +77,10 @@ the token. **New accounts get 200 free credits, no card.**
 <td><b>Claude</b><br><sub>web · desktop · mobile</sub></td>
 <td>
 
-[**Add AppmanAi to Claude →**](https://claude.ai/directory/appmanai)
+[**Add AppmanAI to Claude →**](https://claude.ai/directory/appmanai)
 
 Listed in Claude's connector directory: *Customize → Connectors → Discover*, search
-AppmanAi, **Connect**, **Allow**. Or add it by hand as a custom connector
+AppmanAI, **Connect**, **Allow**. Or add it by hand as a custom connector
 (*Customize → Connectors → Add*) with the URL.
 
 </td>
@@ -158,17 +158,17 @@ Bridge it over stdio with [`mcp-remote`](https://www.npmjs.com/package/mcp-remot
 
 <br>
 
-**1 · Find AppmanAi under Connectors → Discover**
+**1 · Find AppmanAI under Connectors → Discover**
 
 <img src=".github/assets/connector-directory.png" alt="Claude's Connectors → Discover tab with the AppmanAI connector in the search results" width="620">
 
 **2 · Sign in and click Allow**
 
-<img src=".github/assets/authorize.png" alt="The AppmanAi authorize screen" width="620">
+<img src=".github/assets/authorize.png" alt="The AppmanAI authorize screen" width="620">
 
 **3 · The tools answer in chat**
 
-<img src=".github/assets/answer-in-chat.jpg" alt="AppmanAi answering a keyword question in Claude" width="620">
+<img src=".github/assets/answer-in-chat.jpg" alt="AppmanAI answering a keyword question in Claude" width="620">
 
 </details>
 
@@ -176,7 +176,7 @@ Bridge it over stdio with [`mcp-remote`](https://www.npmjs.com/package/mcp-remot
 
 ## Tools
 
-35 read-only tools. Costs are in credits and are the **real** numbers the server charges —
+44 tools. Costs are in credits and are the **real** numbers the server charges —
 this section is generated from the live catalogue by
 [`scripts/generate-tool-table.mjs`](scripts/generate-tool-table.mjs), so what is published
 here cannot drift from what you are billed.
@@ -184,17 +184,19 @@ here cannot drift from what you are billed.
 <!-- tools:start -->
 
 <details>
-<summary><b>Apps</b> — 7 tools, 2–8 credits</summary>
+<summary><b>Apps</b> — 9 tools, 2–10 credits</summary>
 
 | Tool | Credits | What it does |
 | --- | ---: | --- |
 | `app_search` | 2 | Search a store for apps matching a name or phrase. Returns matching apps with their package ids — the way to resolve a name into a package id for the other tools. |
 | `app_similar` | 5 | List the apps the store itself considers similar to a given app (title, developer, icon). The quickest way to build a competitor set from one seed app. |
-| `app_metrics_metadata` | 3 | Fetch the full store listing for one app (title, developer, ratings, category, metadata) by its package id. If you only have the app name, call app_search first to resolve it. |
+| `app_metrics_metadata` | 3 | Fetch the full store listing for one app (title, developer, ratings, category, metadata, whether it shows ads or sells in-app purchases, and their price range and the purchase items the store lists with prices) by its package id. If you only have the app name, call app_search first to resolve it. |
 | `app_metrics_metadata_batch` | 8 | Fetch store listings for a list of package ids in one call — the bulk form of app_metrics_metadata. Use it when comparing apps, instead of one call per app. |
 | `app_metrics_ratings_worldwide` | 6 | An app's current rating and per-star vote counts in every country it is listed in. Use it to see where an app is rated well or badly; app_metrics_ratings_history tracks one country over time. |
 | `app_metrics_ratings_history` | 5 | An app's average rating and star breakdown over time in one country — a dated series for charting whether a release helped or hurt. app_metrics_ratings_worldwide gives the current picture across all countries instead. |
-| `app_reviews` | 4 | Read real user reviews of an app: author, star rating, text and date. Use it to find out what users actually complain about or praise. |
+| `app_reviews` | 4 | Read real user reviews of an app: author, star rating, text and date, 40 per page. Use it to find out what users actually complain about or praise. On Google Play, page through in order (1, 2, 3…) while `has_more` is true, each page within about an hour of the previous one and with the same sort_type; skipping ahead fails with PAGE_EXPIRED (not charged), so start again from page 1. The App Store serves a single page: there is no page 2 on ios. |
+| `app_metrics_installs_history` | 10 | An app's total installs worldwide, at most one point per day (days without data are absent), with `daily` — the gain per day since the previous point (null on a first point with no earlier data and on a day the total fell). For growth over the window, subtract the first `total` from the last. Worldwide only: there is no per-country figure. Google Play figures are Google's exact install count, and `total_bucket` is the range its store page shows. Apple publishes no install counts, so App Store figures are an estimate: approximate for any single app, most reliable as a trend over time or between similar apps, and to be presented to the user as an estimate. Pick the window with `from` / `to`; the last 30 days by default. |
+| `app_metrics_revenue_worldwide` | 10 | An app's estimated revenue from store purchases over the last 30 days: worldwide `gross` (what users paid) and `net` (what the developer keeps after the store's commission), each with a `low`–`high` range and a size `bucket`, plus the split by country, largest first. Neither store publishes revenue, so these are estimates on both stores: approximate for any single app, best for sizing an app or comparing apps, and to be presented to the user as estimates. An app the store lists no purchases for reads 0. Figures are in USD unless `currency` is given. |
 
 </details>
 
@@ -257,8 +259,8 @@ here cannot drift from what you are billed.
 
 | Tool | Credits | What it does |
 | --- | ---: | --- |
-| `list_countries` | free | List the countries AppmanAi covers, with languages and per-store support levels. Use it to confirm coverage or resolve a country code before other calls. |
-| `list_categories` | free | List a store's category tree — category tags and the charts under each (top free, top grossing, top paid). Call it to get the exact tags the category tools take. |
+| `list_countries` | free | List the countries AppmanAI covers, with languages and per-store support levels. Use it to confirm coverage or resolve a country code before other calls. |
+| `list_categories` | free | List a store's category tree — category tags and the charts under each (top free, top grossing, top paid). Use its tags for `category` in the category tools and `category_tag` in generate_app_metadata; they differ by store. |
 | `list_features` | free | List which parts of the dataset are available for a store and country. Use it to check whether a kind of data exists for a market before spending credits looking for it. |
 
 </details>
@@ -268,9 +270,24 @@ here cannot drift from what you are billed.
 
 | Tool | Credits | What it does |
 | --- | ---: | --- |
-| `user_balance` | free | Show the credit balance on the connected AppmanAi account, split into the monthly allowance and credits that never expire. |
-| `user_api_usage` | free | Summarise this account's recent AppmanAi usage: credits spent, request count and a per-route breakdown over a window of days. |
-| `list_tools` | free | List every AppmanAi tool with what it costs in credits, plus the current balance. Answers "what can you do?" and "what will this cost?". |
+| `user_balance` | free | Show the credit balance on the connected AppmanAI account, split into bonus credits (with their expiry), the monthly allowance and credits that never expire, plus the plan: billing interval, renewal or end date, whether a card is saved, credit pack prices and any open offer. Payment itself happens in the dashboard. |
+| `user_api_usage` | free | Summarise this account's recent AppmanAI usage: credits spent, request count and a per-route breakdown over a window of days. |
+| `list_tools` | free | List every AppmanAI tool with what it costs in credits, plus the current balance. Answers "what can you do?" and "what will this cost?". |
+
+</details>
+
+<details>
+<summary><b>Your tracked apps</b> — 7 tools, free–15 credits</summary>
+
+| Tool | Credits | What it does |
+| --- | ---: | --- |
+| `user_apps` | free | List the apps this AppmanAI account tracks in Apps, each in one store country, marked as the user's own or a competitor: latest rating, votes, category rank, downloads and revenue, what tracking costs a day, and the connected store accounts. Ids here feed user_app_details and user_app_reviews. |
+| `user_apps_overview` | free | Summarise the user's tracked apps the way the dashboard Home does: downloads, rating and best rank this week against last, the top insights, the last 30 days of changes (ranks, ratings, releases, listing edits), reviews waiting for an answer, each market against competitors, and credits spent a day. |
+| `user_app_details` | free | Show one tracked app: its latest numbers with the 7- and 30-day change, 90 days of daily history (rating, votes, category rank, downloads a day), its rank in every tracked country, the user's own downloads and proceeds when a store account covers it, and the latest reviews. When the store updates its install count once for several days, that update is split across them: those days are approximate (listed in downloads_split), and days after the last update have no downloads yet. |
+| `user_app_reviews` | free | Read the reviews of every tracked app, newest first, with last week's count and average. Filter by app, store, country, stars, own apps or competitors, text, or unanswered only. Pages with the `before` cursor the previous page returned. |
+| `user_app_alerts` | free | List the alerts the daily check raised on tracked apps (rating drops, rank moves, low-star reviews, downloads drops, new versions), newest first, and the rule behind each kind. |
+| `user_app_track` | 15 / day | Start tracking an app in one store country, as the user's own or a competitor, or change which of the two an already tracked app is. Tracking starts a charge that repeats every day until the app is untracked in the dashboard. Call ONLY after the user explicitly asked to track this app and confirmed the price. Resolve the package with app_search first. Its first data arrives a minute or two later. An assistant can start at most 5 a day. |
+| `user_app_alert_rule` | free | Change one Apps alert rule: switch it on or off, choose whether it goes out in the daily email, which apps it watches, and its threshold. Call only when the user asked for the change. rating_drop: 0.01–1 stars (default 0.05); rank_move: 1–100 places (default 5); bad_reviews: 1–4 stars (default 2); downloads_drop: 5–90 % (default 20); new_version: no threshold. |
 
 </details>
 <!-- tools:end -->
@@ -278,16 +295,21 @@ here cannot drift from what you are billed.
 Free tools stay available at a zero balance, so an agent can always check coverage and
 its own budget.
 
+Every tool is read-only except two account tools. `user_app_track` starts tracking an app in
+[Apps](https://appmanai.com/apps), which costs 15 credits a day until you untrack it, and
+`user_app_alert_rule` changes an alert. The agent is told to call them only when you ask for
+that change, and to confirm the price before tracking.
+
 ---
 
 ## Slash commands
 
-The server registers 32 prompts, which appear as slash commands in clients that support
+The server registers 34 prompts, which appear as slash commands in clients that support
 them — `/appmanai:keyword_gap` in Claude, `/keyword_gap` in Cursor. Each one runs a whole
 workflow from a couple of arguments.
 
 <details>
-<summary><b>All 32 commands</b></summary>
+<summary><b>All 34 commands</b></summary>
 
 <br>
 
@@ -300,6 +322,8 @@ workflow from a couple of arguments.
 | `/similar_apps` | The competitor set the store itself considers adjacent |
 | `/compare_apps` | Many package ids in one call — a competitor table |
 | `/draft_metadata` | AI-written title, subtitle and description options |
+| `/installs_history` | How fast an app is growing worldwide |
+| `/revenue_estimate` | What an app earns from store purchases, worldwide and by country |
 
 **Keyword research**
 
@@ -356,7 +380,7 @@ workflow from a couple of arguments.
 </details>
 
 Each is also listed, with its example prompts, in the
-[prompt gallery](https://appmanai.com/prompts).
+[prompt gallery](https://appmanai.com/mcp/prompts).
 
 ---
 
@@ -385,15 +409,37 @@ Credits, billed per call. No subscription needed to start.
 | | Free | Base |
 | --- | --- | --- |
 | Price | $0 | **$20 / month** or $200 / year |
-| On signup | **200 credits**, no card | — |
-| Every month | 100 credits | 1,000 credits |
+| Welcome bonus | **5,000 credits** for your first 7 days, no card | — |
+| Every month | 200 credits | **5,000 credits** |
 | Top-up packs | — | ✓ |
 
-**1 credit = $0.02.** A call costs 2–15 credits depending on how much work it is; the tool
-table lists every one. Reference and account tools are always free.
+On Base a credit costs **$0.004**. A call costs 2–15 credits depending on how much work it
+is; the tool table lists every one. Reference and account tools are always free, and so is
+any call that comes back with no data.
+
+Base subscribers can top up with packs that never expire: 2,500 credits for $15, 12,500 for
+$60, or 25,000 for $110. Monthly credits refresh on your signup date and don't roll over, and
+whatever expires soonest is spent first. At zero, a paid call returns an "insufficient
+credits" error, never an overdraft.
 
 Every tool result ends with your remaining balance, and `user_balance` reports it on
 demand. Live numbers: [appmanai.com/pricing](https://appmanai.com/pricing).
+
+---
+
+## Part of AppmanAI
+
+The same account, data and credits power every AppmanAI product. One subscription covers
+all of them, and there is no plan per product.
+
+| Product | What it does |
+| --- | --- |
+| [Ask](https://appmanai.com) | Ask about your app in plain words and get answers from store data as cards, charts and tables |
+| [Apps](https://appmanai.com/apps) | Your app's downloads, revenue, ratings, ranks and reviews every day, with alerts. The `user_app*` tools read it from chat |
+| [Keywords](https://appmanai.com/keywords) | Keyword research and daily rank tracking per country |
+| [Studio](https://appmanai.com/studio) | Write your store listing and build screenshots, then publish to App Store Connect and Google Play |
+| [Radar](https://appmanai.com/radar) | Validate an app idea from the gaps in its market's 1★ and 2★ reviews. Coming soon |
+| [MCP and API](https://appmanai.com/mcp) | This repository: the same data in your AI assistant and your code |
 
 ---
 
@@ -409,8 +455,8 @@ curl -G "https://appmanai.com/api/v1/keywords/metrics" \
   --data-urlencode "keyword=habit tracker"
 ```
 
-[`openapi.yaml`](openapi.yaml) is the full, frozen spec — the same one the reference docs
-and the typed clients are generated from. Runnable examples in
+[`openapi.yaml`](openapi.yaml) is the full spec, with each call's credit cost — the same one
+the reference docs are built from. Runnable examples in
 [`examples/`](examples/): [curl](examples/curl.sh),
 [Python](examples/python/keyword_audit.py),
 [TypeScript](examples/typescript/keyword-audit.ts).
@@ -426,7 +472,7 @@ and the typed clients are generated from. Runnable examples in
 ## Coverage
 
 Which countries, which stores, and how far back the history goes — published in full,
-including the gaps: [appmanai.com/coverage](https://appmanai.com/coverage).
+including the gaps: [appmanai.com/mcp/coverage](https://appmanai.com/mcp/coverage).
 
 The `list_countries`, `list_categories` and `list_features` tools answer the same question
 from inside a chat, for free. **Country missing?**

@@ -1,7 +1,7 @@
 {
   "name": "appmanai",
-  "version": "1.0.0",
-  "description": "App Store & Google Play data for ASO: keywords, rankings, charts, reviews in 100+ countries.",
+  "version": "1.0.1",
+  "description": "App Store & Google Play data, 100+ countries: keywords, ranks, charts, reviews, installs, revenue.",
   "mcpServers": {
     "appmanai": { "httpUrl": "https://appmanai.com/api/mcp" }
   }
